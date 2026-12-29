@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Saboteur Draw</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main id="home" class="screen">
+      <h1 class="logo">Saboteur <span>Draw</span></h1>
+      <p class="tagline">
+        Everyone draws one secret word, one stroke at a time. One of you
+        doesn't know the word. Can you spot the fake?
+      </p>
+      <form id="home-form" class="card" autocomplete="off">
+        <label for="name-input">Your nickname</label>
+        <input id="name-input" maxlength="16" placeholder="e.g. Picasso" required />
+        <button type="button" id="create-button" class="primary">Create room</button>
+        <div class="divider"><span>or join a friend</span></div>
+        <div class="row">
+          <input id="code-input" maxlength="4" placeholder="CODE" class="code" />
+          <button type="button" id="join-button">Join</button>
+        </div>
+        <p id="home-error" class="error" role="alert"></p>
+      </form>
+      <details class="how-to card">
+        <summary>How to play</summary>
+        <ol>
+          <li>3 to 8 players. Everyone gets the secret word, except the Saboteur, who only sees the category.</li>
+          <li>You take turns adding a single stroke to one shared drawing, each in your own colour.</li>
+          <li>Draw enough to show you know the word, but not so much that the Saboteur can copy it.</li>
+          <li>Discuss, then vote for who you think the Saboteur is.</li>
+          <li>If the Saboteur is caught, they get one guess at the word to steal the win.</li>
+        </ol>
+      </details>
+    </main>
+
+    <main id="game" class="screen hidden">
+      <header class="topbar">
+        <div class="room-info">
+          <span class="label">Room</span>
+          <button id="copy-link" class="code-badge" title="Copy invite link"></button>
+        </div>
+        <div id="phase-label" class="phase-label"></div>
+        <div id="timer" class="timer"><div id="timer-bar"></div><span id="timer-text"></span></div>
+      </header>
+
+      <section class="layout">
+        <div class="stage">
+          <div id="banner" class="banner"></div>
+          <canvas id="board" width="900" height="675"></canvas>
+        </div>
+
+        <aside class="side">
+          <section class="card">
+            <h2>Players</h2>
+            <ul id="players" class="players"></ul>
+          </section>
+          <section id="actions" class="card actions"></section>
+          <section class="card chat">
+            <h2>Table talk</h2>
+            <ul id="chat-log" class="chat-log"></ul>
+            <form id="chat-form" autocomplete="off">
+              <input id="chat-input" maxlength="140" placeholder="Say something..." />
+            </form>
+          </section>
+        </aside>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status"></div>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
